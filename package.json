@@ -45,7 +45,7 @@
   "devDependencies": {
     "@types/node": "^25.9.1",
     "@vitest/coverage-v8": "^4.0.7",
-    "lint-staged": "^16.2.6",
+    "lint-staged": "^17.0.7",
     "prettier": "^3.6.2",
     "rehype-callouts": "^2.1.2",
     "rehype-stringify": "^10.0.1",
@@ -56,10 +56,10 @@
     "simple-git-hooks": "^2.13.1",
     "to-vfile": "^8.0.0",
     "type-coverage": "^2.29.7",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "unified": "^11.0.5",
     "vitest": "^4.0.7",
-    "xo": "^1.2.3"
+    "xo": "^2.0.2"
   },
   "xo": {
     "prettier": true,
