@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.1",
-    "@vitest/coverage-v8": "^4.0.7",
+    "@vitest/coverage-v8": "^4.1.8",
     "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
     "rehype-callouts": "^2.1.2",
@@ -58,7 +58,7 @@
     "type-coverage": "^2.29.7",
     "typescript": "^5.9.3",
     "unified": "^11.0.5",
-    "vitest": "^4.0.7",
+    "vitest": "^4.1.8",
     "xo": "^1.2.3"
   },
   "xo": {
