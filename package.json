@@ -1,6 +1,6 @@
 {
   "name": "remark-admonition-to-blockquote-callout",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Remark plugin for converting Python-Markdown and MkDocs Material admonitions to blockquote callouts.",
   "author": "Stephanie Lin",
   "license": "MIT",
