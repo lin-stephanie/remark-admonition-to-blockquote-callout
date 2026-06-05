@@ -9,7 +9,7 @@ A [remark](https://github.com/remarkjs/remark) plugin for converting [Python-Mar
 
 ## What is this?
 
-This plugin lets source files keep Python-Markdown and MkDocs Material admonition authoring syntax while converting it to blockquote callout syntax:
+This plugin lets source files keep Python-Markdown and MkDocs Material admonition syntax while converting it to blockquote callout syntax:
 
 - Basic and titled admonitions: `!!! note` -> `> [!note]`, `!!! note "Title"` -> `> [!note] Title`.
 - Markdown titles are preserved: `!!! note "A **bold** title"` -> `> [!note] A **bold** title`.
@@ -26,7 +26,7 @@ This plugin lets source files keep Python-Markdown and MkDocs Material admonitio
 
 Use this plugin when your Markdown content is written with Python-Markdown or MkDocs Material admonition syntax, but the rest of your unified pipeline expects blockquote-based callouts.
 
-This is especially useful when migrating documentation to a Markdown/MDX site powered by frameworks such as Astro or Next.js: keep author-friendly admonition syntax in source files, convert it in remark, and consider [`rehype-callouts`](https://github.com/lin-stephanie/rehype-callouts) if you also need to [render the generated blockquote-based callouts as HTML](#example-render-python-markdown-admonitions-as-html).
+This is especially useful when migrating documentation to a Markdown/MDX site powered by frameworks such as Astro or Next.js: keep Python-Markdown admonition syntax in source files, convert it in remark, and consider [`rehype-callouts`](https://github.com/lin-stephanie/rehype-callouts) if you also need to [render the generated blockquote-based callouts as HTML](#example-render-python-markdown-admonitions-as-html).
 
 ## Installation
 
@@ -135,8 +135,9 @@ Then running `node example.js` yields:
 ```
 
 > [!warning]
-> - When this plugin converts admonitions, it reparses the transformed Markdown and replaces the current mdast root. Place it before remark plugins that mutate mdast if those mutations must be preserved.
-> - When writing admonitions, avoid mixing spaces and tabs for indentation. Mixed indentation can make admonition boundaries ambiguous and may prevent correct conversion.
+> When this plugin converts admonitions, it reparses the transformed Markdown and replaces the current mdast root. Place it before remark plugins that mutate mdast if those mutations must be preserved.
+>
+> When writing admonitions, avoid mixing spaces and tabs for indentation. Mixed indentation can make admonition boundaries ambiguous and may prevent correct conversion.
 
 > [!note]
 > This plugin is intentionally lenient when collecting admonition bodies. After an opening marker is found, following lines with deeper indentation are treated as body content, even if they do not follow the indentation rules required by Python-Markdown.
