@@ -140,6 +140,12 @@ Then running `node example.js` yields:
 > When writing admonitions, avoid mixing spaces and tabs for indentation. Mixed indentation can make admonition boundaries ambiguous and may prevent correct conversion.
 
 > [!note]
+> The fix for [#13](https://github.com/lin-stephanie/remark-admonition-to-blockquote-callout/issues/13) keeps a following paragraph or admonition separate from the converted callout.
+>
+> - Within a list item, the output may need a blank line to keep the blocks separate. This can make the list loose and wrap list-item paragraphs in `<p>` tags.
+> - If a regular Markdown blockquote comes first, leave a blank line before the admonition to keep them separate.
+
+> [!note]
 > This plugin is intentionally lenient when collecting admonition bodies. After an opening marker is found, following lines with deeper indentation are treated as body content, even if they do not follow the indentation rules required by Python-Markdown.
 >
 > For example, both of these inputs are converted:
@@ -178,7 +184,7 @@ Transform ([`Transformer`](https://github.com/unifiedjs/unified#transformer)).
 
 ## Example
 
-### Example: Render Python-Markdown Admonitions as HTML
+### Example: render Python-Markdown admonitions as HTML
 
 This plugin only converts admonition Markdown syntax to blockquote callouts; use [`rehype-callouts`](https://github.com/lin-stephanie/rehype-callouts) later in the pipeline when those callouts should be rendered as HTML.
 
@@ -195,6 +201,7 @@ import { readSync } from 'to-vfile'
 
 const processor = unified()
   .use(remarkParse)
+  // Run before other remark plugins that modify mdast
   .use(remarkAdmonitionToBlockquoteCallout)
   .use(remarkRehype)
   .use(rehypeCalloouts, {
@@ -239,7 +246,7 @@ Then running `node example.js` yields:
     </div>
     <div class="callout-title-text">Open</div>
     <div class="callout-fold-icon" aria-hidden="true">
-      <!-- svg icon-->, 
+      <!-- svg icon-->
     </div>
   </summary>
   <div class="callout-content">
